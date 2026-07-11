@@ -4,131 +4,266 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>souro bio</title>
+    <!-- Современный аккуратный шрифт -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #05070f;       /* Глубокий черный фон */
-            --card-bg: #0d111c;        /* Фон карточки */
-            --btn-bg: #161b26;         /* Фон кнопок */
-            --accent-blue: #3b82f6;    /* Неоновый синий */
+            --accent-blue: #0052ff;    /* Насыщенный неоновый синий */
+            --accent-glow: rgba(0, 82, 255, 0.5);
+            --card-border: rgba(59, 130, 246, 0.25);
             --text-white: #ffffff;     
-            --border-color: rgba(59, 130, 246, 0.2); /* Синеватая рамка */
+            --text-gray: #94a3b8;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
         body {
-            background-color: var(--bg-color);
+            background-color: #02040a;
             color: var(--text-white);
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             padding: 20px;
+            overflow: hidden;
+            position: relative;
         }
 
-        /* Контейнер сайта */
+        /* ЖИВОЙ ЗАДНИЙ ФОН: Та же картинка, но размытая на весь экран */
+        .bg-blur-image {
+            position: absolute;
+            inset: -20px; /* Чтобы не было белых краев при размытии */
+            background-image: url('banner.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: blur(40px) brightness(0.25) saturate(1.2);
+            z-index: 1;
+            pointer-events: none;
+            transform: scale(1.05);
+        }
+
+        /* Дополнительное виньетирование для глубины */
+        .bg-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 30%, #02040a 90%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Премиальная стеклянная карточка */
         .bio-container {
+            position: relative;
+            z-index: 3;
             width: 100%;
-            max-width: 450px;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
+            max-width: 420px;
+            background: rgba(10, 15, 30, 0.65);
+            border: 1px solid var(--card-border);
             border-radius: 28px;
             overflow: hidden;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(59, 130, 246, 0.05);
+            padding-bottom: 35px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 82, 255, 0.05);
         }
 
-        /* Большой адаптивный баннер под вашу картинку */
+        /* Баннер на карточке */
         .banner {
             width: 100%;
-            height: 230px; /* Увеличили высоту */
-            background-image: url('banner.jpg'); /* Имя вашей картинки */
+            height: 220px;
+            background-image: url('banner.jpg');
             background-size: cover;
-            background-position: center 20%; /* Сдвиг, чтобы лицо было по центру */
+            background-position: center 25%;
             position: relative;
-            border-bottom: 1px solid var(--border-color);
         }
 
-        /* Затемнение нижней части баннера для мягкого перехода */
+        /* Плавное растворение нижней части баннера в карточке */
         .banner::after {
             content: '';
             position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 40px;
-            background: linear-gradient(transparent, var(--card-bg));
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 40%, rgba(10, 15, 30, 1) 100%);
         }
 
-        /* Заголовок (souro bio) */
+        /* Стильный заголовок */
         .title {
             text-align: center;
-            font-size: 26px;
+            font-size: 24px;
             font-weight: 800;
-            margin: 35px 0 25px 0;
-            letter-spacing: 1px;
-            text-transform: lowercase;
-            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+            margin: 25px 0;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        /* Сетка для двух кнопок в ряд */
-        .buttons-grid {
+        /* Навигация (2 кнопки) */
+        .tabs-nav {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 14px;
-            padding: 0 28px 40px 28px;
+            padding: 0 28px 24px 28px;
         }
 
-        /* Стили кнопок */
-        .btn {
-            background-color: var(--btn-bg);
-            color: var(--text-white);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        /* Современные интерактивные кнопки */
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-gray);
+            border: 1px solid rgba(255, 255, 255, 0.05);
             padding: 16px;
-            border-radius: 14px;
-            font-size: 15px;
+            border-radius: 16px;
+            font-size: 14px;
             font-weight: 600;
             letter-spacing: 0.5px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.2s ease-in-out;
+            text-transform: lowercase;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        /* Эффект при наведении (Неоновый синий) */
-        .btn:hover {
-            background-color: transparent;
-            border-color: var(--accent-blue);
+        /* Неоновая вспышка при наведении */
+        .tab-btn:hover {
             color: var(--text-white);
-            box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+            background-color: rgba(0, 82, 255, 0.1);
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 20px var(--accent-glow);
             transform: translateY(-2px);
         }
 
-        .btn:active {
-            transform: translateY(0);
+        /* Активное состояние кнопки */
+        .tab-btn.active {
+            color: var(--text-white);
+            background: var(--accent-blue);
+            border-color: transparent;
+            box-shadow: 0 0 25px var(--accent-glow);
+        }
+
+        /* Конструкция быстрого раскрытия */
+        .tab-wrapper {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tab-wrapper.show {
+            grid-template-rows: 1fr;
+        }
+
+        .tab-content {
+            overflow: hidden;
+            visibility: hidden;
+            opacity: 0;
+            padding: 0 28px;
+            transition: opacity 0.15s ease-out, visibility 0.15s;
+        }
+
+        .tab-wrapper.show .tab-content {
+            visibility: visible;
+            opacity: 1;
+            padding: 5px 28px 20px 28px;
+        }
+
+        /* Ссылки на соцсети */
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 16px 20px;
+            border-radius: 14px;
+            color: var(--text-white);
+            text-decoration: none;
+            margin-bottom: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .social-link:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--accent-blue);
+            transform: translateX(4px);
+        }
+
+        /* Текст обо мне */
+        .about-text {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #cbd5e1;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            text-align: center;
         }
     </style>
 </head>
 <body>
 
-    <div class="bio-container">
-        <!-- БАННЕР -->
-        <div class="banner"></div>
+    <!-- Задний живой фон -->
+    <div class="bg-blur-image"></div>
+    <div class="bg-overlay"></div>
 
-        <!-- ЗАГОЛОВОК -->
+    <!-- Основной контент -->
+    <div class="bio-container">
+        <div class="banner"></div>
         <h1 class="title">souro bio</h1>
 
-        <!-- КНОПКИ -->
-        <div class="buttons-grid">
-            <a href="#" class="btn">socials</a>
-            <a href="#" class="btn">about</a>
+        <div class="tabs-nav">
+            <button class="tab-btn" onclick="toggleTab('socials-w', this)">socials</button>
+            <button class="tab-btn" onclick="toggleTab('about-w', this)">about</button>
+        </div>
+
+        <div id="socials-w" class="tab-wrapper">
+            <div class="tab-content">
+                <a href="https://t.me/sour_love" target="_blank" class="social-link">
+                    <span>Telegram</span>
+                    <span style="color: var(--accent-blue);">→</span>
+                </a>
+                <a href="https://t.me/evado_777" target="_blank" class="social-link">
+                    <span>Telegram Channel</span>
+                    <span style="color: var(--accent-blue);">→</span>
+                </a>
+                <a href="https://www.tiktok.com/@evochka_kurit" target="_blank" class="social-link">
+                    <span>TikTok</span>
+                    <span style="color: var(--accent-blue);">→</span>
+                </a>
+            </div>
+        </div>
+
+        <div id="about-w" class="tab-wrapper">
+            <div class="tab-content">
+                <p class="about-text">
+                    name : eva<br>
+country : russia<br>
+birthday : 26 june <br>
+sweethearts : d, m, s, a, k, a<br>
+                </p>
+            </div>
         </div>
     </div>
 
+    <script>
+        function toggleTab(wrapperId, button) {
+            const currentWrapper = document.getElementById(wrapperId);
+            const isAlreadyOpen = currentWrapper.classList.contains('show');
+
+            document.querySelectorAll('.tab-wrapper').forEach(w => w.classList.remove('show'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+            if (!isAlreadyOpen) {
+                currentWrapper.classList.add('show');
+                button.classList.add('active');
+            }
+        }
+    </script>
 </body>
 </html>
